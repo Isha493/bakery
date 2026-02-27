@@ -1,0 +1,178 @@
+/* ==========================================
+   RESPONSIVE OVERRIDES (Mobile First)
+   ========================================== */
+
+:root {
+    --nav-height: 70px;
+}
+
+html {
+    font-size: 14px; 
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* 1. Global Side Padding for Mobile */
+.container, .page {
+    width: 100%;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    margin: 0 auto;
+}
+
+/* 2. Responsive Navigation (Hamburger) */
+.navbar {
+    padding: 10px 20px;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: block !important;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary-pink);
+}
+
+.nav-links {
+    display: none; /* Hidden on mobile */
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.98);
+    flex-direction: column;
+    padding: 20px 0;
+    gap: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 143, 177, 0.2);
+    z-index: 1001;
+}
+
+.nav-links.active {
+    display: flex;
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. Hero Section Space Fix */
+.main-title {
+    font-size: clamp(2.2rem, 10vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* 4. Collections - Space Optimization */
+.collections-scroll-wrapper {
+    max-height: 55vh; /* Reduced height for mobile */
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 20px; /* Tighter gap */
+}
+
+.card-image {
+    height: 180px; /* Smaller images to save scroll */
+}
+
+/* 5. Design Studio & Order Preview */
+.studio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.studio-card {
+    padding: 20px !important; /* Reduced padding for more screen real estate */
+}
+
+.form-row {
+    grid-template-columns: 1fr;
+}
+
+/* Order Preview Modal (Mobile Specific) */
+.luxe-modal {
+    width: 90% !important;
+    padding: 25px 20px !important;
+    margin: 0 auto;
+}
+
+#preview-details div {
+    padding: 15px !important;
+}
+
+.modal-btns {
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Tracking Bar Fix */
+.tracking-container {
+    overflow-x: auto;
+    padding: 10px;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.track-step p { font-size: 0.7rem; }
+.track-line { display: none; } /* Hide lines to save width */
+
+/* ==========================================
+   BREAKPOINTS (Restoring Desktop View)
+   ========================================== */
+
+@media screen and (min-width: 768px) {
+    html { font-size: 16px; }
+
+    .menu-toggle { display: none !important; }
+
+    .nav-links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        background: transparent;
+        padding: 0;
+        width: auto;
+        border: none;
+    }
+
+    .collections-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-btns {
+        flex-direction: row;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .studio-grid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    .collections-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

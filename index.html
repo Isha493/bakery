@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SugarSync Luxe | Innovative Patisserie</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="fixed-bg"></div>
+
+    <nav class="navbar glass">
+        <div class="logo">Sugar<span>Sync</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()" style="display:none;">☰</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('preview')">Collections</a>
+            <a href="#" onclick="showPage('order-engine')">Design Studio</a>
+            <a href="mailto:luxe@sugarsync.com">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="page active">
+        <div class="hero-container" data-aos="fade-up">
+            <h1 class="main-title">Pure <span>Elegance</span> <br>In Every Slice</h1>
+            <p class="hero-subtitle">Digital precision meets handcrafted perfection.</p>
+            <button class="btn-explore-luxe" onclick="showPage('preview')">Explore Gallery</button>
+        </div>
+    </section>
+
+    <section id="preview" class="page">
+        <div class="container">
+            <h2 class="section-title-luxe" data-aos="fade-down">Signature Collections</h2>
+            <div class="collections-scroll-wrapper" data-aos="fade-up">
+                <div class="collections-grid">
+                    <div class="glass-card"><div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=500');"></div><div class="card-content"><h3>Chocolate Cake</h3><p>Rich Belgian Cocoa.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=80&w=500');"></div><div class="card-content"><h3>Vanilla Cake</h3><p>Madagascar Bean.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=500');"></div><div class="card-content"><h3>Strawberry Cake</h3><p>Fresh berry silk.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('WhatsApp\ Image\ 2026-02-27\ at\ 3.14.36\ PM.jpeg');"></div><div class="card-content"><h3>Pistachio Cake</h3><p>Roasted Nutty.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('raj.jpeg');"></div><div class="card-content"><h3>Rajbhog</h3><p>Saffron Royal.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('blackcurent.jpeg');"></div><div class="card-content"><h3>Black Current Ice</h3><p>Frozen berry.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('pink.jpeg');"></div><div class="card-content"><h3>Pink Current Ice</h3><p>Tangy fruit frosting.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('rainbow.jpeg');"></div><div class="card-content"><h3>Rainbow Cake</h3><p>Vibrant magic.</p></div></div>
+                    <div class="glass-card"><div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=500');"></div><div class="card-content"><h3>Fudge Cake</h3><p>Gooey chocolate.</p></div></div>
+                </div>
+            </div>
+            <button class="btn-explore-luxe" onclick="showPage('order-engine')">Start Custom Order</button>
+        </div>
+    </section>
+
+    <section id="order-engine" class="page">
+        <div class="container">
+            <h2 class="section-title-luxe" data-aos="fade-down">Design Studio</h2>
+            
+            <div class="tracking-container glass" data-aos="fade-up">
+                <div class="track-step active" id="step1"><span>01</span><p>Config</p></div>
+                <div class="track-line"></div>
+                <div class="track-step" id="step2"><span>02</span><p>Review</p></div>
+                <div class="track-line"></div>
+                <div class="track-step" id="step3"><span>03</span><p>Baking</p></div>
+            </div>
+
+            <div class="studio-grid">
+                <div class="studio-card glass" data-aos="fade-right">
+                    <div class="form-group">
+                        <label>Order Method</label>
+                        <select id="delivery-type" onchange="toggleDeliveryFields()" class="luxe-select">
+                            <option value="pickup">Instant Pickup at Shop</option>
+                            <option value="delivery">Home Delivery</option>
+                        </select>
+                    </div>
+
+                    <div id="address-section" class="form-group">
+                        <label>Pickup Location</label>
+                        <div class="info-box">📍 SugarSync HQ, Elite Park, Floor 4</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Flavor</label>
+                        <select id="flavor" onchange="calculatePrice()">
+                            <option value="500">Chocolate Cake</option>
+                            <option value="450">Vanilla Cake</option>
+                            <option value="500">Strawberry Cake</option>
+                            <option value="600">Pistachio Cake</option>
+                            <option value="650">Rajbhog</option>
+                            <option value="750">Black Current Ice-cream Cake</option>
+                            <option value="750">Pink Current Ice-cream Cake</option>
+                            <option value="800">Rainbow Cake</option>
+                            <option value="550">Fug Cake</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (KG)</label>
+                        <input type="number" id="weight" value="1" min="0.5" step="0.1" oninput="calculatePrice()">
+                    </div>
+                    <div class="form-group">
+                        <label>Custom Message</label>
+                        <input type="text" id="cake-msg" placeholder="Happy Birthday...">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Delivery Date</label>
+                            <input type="date" id="del-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" id="del-time">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-card glass quote-box-clean" data-aos="fade-left">
+                    <h3>Order Summary</h3><hr style="opacity:0.1">
+                    <div class="price-row"><span>Base Rate:</span><span id="base-p">₹500</span></div>
+                    <div class="price-row"><span>Weight:</span><span id="weight-m">1.0 KG</span></div>
+                    <div class="total-row"><span>Final Total:</span><span id="total-price">₹500</span></div>
+                    <button class="btn-explore-luxe" style="width: 100%;" onclick="generatePreview()">Preview Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="preview-modal" class="modal">
+        <div class="modal-content glass luxe-modal" id="modal-inner">
+            <h3 style="color:var(--primary-pink); letter-spacing:2px;">ORDER REVIEW</h3>
+            <div id="preview-details"></div>
+            <div class="modal-btns">
+                <button class="btn-explore-luxe" onclick="closeModal()">Edit</button>
+                <button class="btn-explore-luxe confirm-btn" onclick="confirmOrder()">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

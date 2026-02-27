@@ -1,0 +1,101 @@
+:root {
+    --primary-pink: #ff8fb1;
+    --sharp-brown: #3d2b1f;
+    --luxe-cream: #e7cba9;
+    --hover-brown: #5c412f;
+}
+
+* { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+body { margin: 0; font-family: 'Outfit', sans-serif; background: #000; color: white; overflow-x: hidden; width: 100%; }
+
+.fixed-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1500');
+    background-size: cover; z-index: -1;
+}
+
+.glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; position: fixed; width: 100%; top: 0; z-index: 1000; height: 80px; }
+.logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800; color: white; text-decoration: none; }
+.logo span { color: var(--primary-pink); }
+.nav-links a { color: white; text-decoration: none; margin-left: 30px; font-size: 0.9rem; text-transform: uppercase; padding-bottom: 5px; }
+
+.page { display: none; min-height: 100vh; padding: 120px 5% 50px; flex-direction: column; align-items: center; justify-content: center; }
+.page.active { display: flex; animation: fadeIn 0.8s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+.main-title { font-family: 'Playfair Display', serif; font-size: 5rem; text-align: center; }
+.main-title span { color: var(--primary-pink); font-style: italic; }
+
+.btn-explore-luxe {
+    margin-top: 20px; padding: 18px 50px; border: none; border-radius: 4px;
+    background: var(--sharp-brown); color: var(--primary-pink);
+    font-weight: 800; text-transform: uppercase; cursor: pointer;
+}
+.btn-explore-luxe:hover { background: var(--hover-brown); color: #fff; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+.confirm-btn { background: var(--primary-pink) !important; color: #000 !important; }
+
+.tracking-container { width: 100%; max-width: 800px; display: flex; align-items: center; justify-content: space-between; padding: 20px; margin-bottom: 30px; border-radius: 15px; }
+.track-step { text-align: center; opacity: 0.2; flex: 1; }
+.track-step.active { opacity: 1; }
+.track-step span { display: inline-block; width: 30px; height: 30px; border: 2px solid var(--primary-pink); border-radius: 50%; line-height: 26px; font-weight: 800; margin-bottom: 5px; }
+.track-line { flex: 1; height: 1px; background: rgba(255,255,255,0.1); margin-bottom: 25px; }
+
+.info-box { padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px dashed var(--primary-pink); font-size: 0.9rem; color: var(--luxe-cream); }
+.luxe-select { border: 1px solid var(--primary-pink) !important; background: rgba(255,143,177,0.05) !important; }
+
+.section-title-luxe { font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--luxe-cream); text-shadow: 0 0 20px rgba(0,0,0,1); margin-bottom: 50px; text-align: center; }
+.collections-scroll-wrapper { width: 100%; max-height: 70vh; overflow-y: scroll; scrollbar-width: none; padding: 20px; }
+.collections-scroll-wrapper::-webkit-scrollbar { display: none; }
+.collections-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 60px; max-width: 1200px; }
+.glass-card { background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; }
+.card-image { height: 220px; background-size: cover; background-position: center; }
+.card-content { padding: 25px; text-align: center; }
+
+.studio-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; width: 100%; max-width: 1100px; }
+.studio-card { padding: 40px; border-radius: 20px; }
+.form-group { margin-bottom: 20px; text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.form-group label { display: block; margin-bottom: 8px; color: var(--primary-pink); font-size: 0.9rem; }
+
+select, input { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: white; }
+.file-btn-contrast::-webkit-file-upload-button { background: var(--primary-pink); color: #000; border: none; padding: 8px 15px; border-radius: 4px; font-weight: 800; cursor: pointer; }
+
+.quote-box-clean { background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; height: fit-content; }
+.price-row, .total-row { display: flex; justify-content: space-between; margin: 15px 0; }
+.total-row { font-size: 1.8rem; font-weight: 800; color: var(--primary-pink); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+
+.modal { display: none; position: fixed; z-index: 2000; inset: 0; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
+.luxe-modal { padding: 50px; border: 1px solid var(--primary-pink); max-width: 500px; width: 90%; text-align: center; border-radius: 20px;}
+.modal-btns { display: flex; gap: 15px; margin-top: 25px; }
+
+/* ==========================================
+   MOBILE RESPONSIVENESS (ONLY ADDED THIS)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    .menu-toggle { display: block !important; font-size: 2rem; color: var(--primary-pink); cursor: pointer; }
+    
+    .nav-links {
+        display: none; position: absolute; top: 80px; left: 0; width: 100%;
+        background: rgba(0,0,0,0.98); flex-direction: column; padding: 20px 0;
+        gap: 20px; text-align: center; border-bottom: 1px solid rgba(255,143,177,0.3);
+        opacity: 0; transform: translateY(-10px); transition: all 0.4s ease;
+    }
+    .nav-links.active { display: flex; opacity: 1; transform: translateY(0); }
+    .nav-links a { margin: 0; font-size: 1.1rem; }
+
+    .main-title { font-size: 2.8rem; }
+    .section-title-luxe { font-size: 2.5rem; }
+    
+    .studio-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .studio-card { padding: 20px; }
+    
+    .btn-explore-luxe { width: 100%; padding: 15px; }
+    .tracking-container { padding: 10px; font-size: 0.7rem; }
+    .track-line { display: none; }
+    
+    .modal-btns { flex-direction: column; gap: 10px; }
+}
